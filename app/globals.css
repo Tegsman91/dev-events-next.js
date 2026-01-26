@@ -97,10 +97,7 @@
 }
 
 @utility text-gradient {
-  background-image: linear-gradient(to bottom, white, white, #3b82f6);
-  background-clip: text;
-  color: transparent;
-  font-weight: 600;
+  background: linear-gradient(to bottom, white, white, #3b82f6);
 }
 
 @utility glass {
@@ -109,7 +106,6 @@
   backdrop-filter: blur(24px);
   border-bottom: 1px solid var(--color-border-dark);
 }
-
 
 @utility card-shadow {
   box-shadow: 0px 4px 40px 0px #00000066;
