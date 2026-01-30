@@ -3,6 +3,7 @@ import { Schibsted_Grotesk, Martian_Mono } from "next/font/google";
 import "./globals.css";
 import LightRays from "./components/LightRays";
 import NavBar from "./components/NavBar";
+import Providers from "./providers";
 
 const schibstedGrotesk = Schibsted_Grotesk({
   variable: "--font-schibsted-grotesk",
@@ -29,29 +30,29 @@ export default function RootLayout({
       <body
         className={`${schibstedGrotesk.variable} ${martianMono.variable} min-h-screen antialiased`}
       >
-        <div className="fixed inset-0 z-0 pointer-events-none">
-          <LightRays
-            raysOrigin="top-center-offset"
-            raysColor="#5dfeca"
-            raysSpeed={0.5}
-            lightSpread={0.4}
-            rayLength={1.4}
-            followMouse={true}
-            mouseInfluence={0.02}
-            noiseAmount={0.0}
-            className="fixed inset-0 top-0"
-            distortion={0.1}
-            pulsating={false}
-            fadeDistance={1}
-            saturation={1}
-          />
-        </div>
-        <div className="relative z-10">
-          <NavBar />
-          <main>
-            {children}
-          </main>
-        </div>
+        <Providers>
+          <div className="fixed inset-0 z-0 pointer-events-none">
+            <LightRays
+              raysOrigin="top-center-offset"
+              raysColor="#5dfeca"
+              raysSpeed={0.5}
+              lightSpread={0.4}
+              rayLength={1.4}
+              followMouse={true}
+              mouseInfluence={0.02}
+              noiseAmount={0.0}
+              className="fixed inset-0 top-0"
+              distortion={0.1}
+              pulsating={false}
+              fadeDistance={1}
+              saturation={1}
+            />
+          </div>
+          <div className="relative z-10">
+            <NavBar />
+            <main>{children}</main>
+          </div>
+        </Providers>
       </body>
     </html>
   );
